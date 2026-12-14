@@ -1,3 +1,4 @@
+from app.routers import categories, products
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -16,6 +17,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="AI Market", lifespan=lifespan)
+app.include_router(categories.router)
+app.include_router(products.router)
 
 
 @app.get("/health")
