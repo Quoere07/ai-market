@@ -41,3 +41,21 @@ class ProductRead(ProductBase):
     model_config = ConfigDict(from_attributes=True)
     id: int
     created_at: datetime
+    
+    # ---------- AI ----------
+class Attribute(BaseModel):
+    name: str
+    value: str
+
+
+class GeneratedCard(BaseModel):
+    title: str
+    description: str
+    attributes: list[Attribute] = []
+    category_id: int | None = None
+    confidence: float = Field(ge=0, le=1)
+
+
+class GenerateCardRequest(BaseModel):
+    raw_title: str = Field(min_length=3, max_length=500)
+    notes: str | None = None  # доп. информация от продавца

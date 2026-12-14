@@ -5,6 +5,7 @@ from app.config import settings
 
 engine = create_engine(settings.database_url, echo=True)  # echo=True — видно SQL в консоли
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
+echo=False
 
 
 class Base(DeclarativeBase):
